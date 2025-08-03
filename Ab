@@ -1,0 +1,72 @@
+<h1>
+Caixa rápido: passe 3 produtos, calcularemos o valor total para você !
+</h1>
+
+<button>
+Calcular o valor total da compra
+</button>
+
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Corpo da página: fonte, altura total, gradiente suave e flexbox centralizado */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: "Arial", sans-serif;
+  background: linear-gradient(120deg, #f9a1bc, #f8ecdc);
+  text-align: center;
+}
+
+/* Título grande com sombra leve */
+h1 {
+  color: #fff;
+  font-size: 3rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+}
+
+/* Botão com transições, foco acessível e efeitos */
+button {
+  background: #f8b195;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out, background 0.3s;
+}
+
+button:hover {
+  background: #f67280;
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+button:focus {
+  outline: 3px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 3px;
+}
+
+
+
+document.querySelector("button").onclick = () => {
+  var produto1 = Number(prompt("Digite o valor do 1° produto"));
+  var produto2 = Number(prompt("Digite o valor do 2° produto"));
+  var produto3 = Number(prompt("Digite o valor do 3° produto"));
+  var total = produto1 + produto2 + produto3;
+  
+  alert(`Valor total da compra: R$ ${total.toFixed(2)}`);
+};
